@@ -38,7 +38,7 @@ const ImageUpload = (props) => {
 
     return (
         <FormControl className={classes.margin}>
-            <input id={props.id} ref={filePickerRef} style={{ display: "none" }} type="file" multiple accept=".jpg,.png,.jpeg" onChange={pickedHandler} />
+            <input id={props.id} ref={filePickerRef} style={{ position: "absolute", width: 0, height: 0, overflow: "hidden", opacity: 0 }} type="file" multiple accept=".jpg,.png,.jpeg" onChange={pickedHandler} />
             <Button type="button" onClick={pickImageHandler} variant="contained" color="primary">
                 PICK IMAGES
             </Button>

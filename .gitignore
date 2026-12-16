@@ -1,2 +1,10 @@
 data
+letsencrypt
 node_modules
+.env
+.env.local
+backend/.env
+*.tar
+*.sqlite
+.DS_Store
+1/

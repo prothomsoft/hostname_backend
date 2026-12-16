@@ -1,3 +1,4 @@
+require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
@@ -44,15 +45,15 @@ app.use((error, req, res, next) => {
     if (res.headerSent) {
         return next(error);
     }
-    res.status(error.code || 500);
+    const statusCode = typeof error.code === 'number' ? error.code : 500;
+    res.status(statusCode);
     res.json({ message: error.message || "An unknown error occurred!" });
 });
 
 
 
-mongoose.set("useCreateIndex", true);
 mongoose
-    .connect(mongoURL, { useNewUrlParser: true, useUnifiedTopology: useUnifiedTopology })
+    .connect(process.env.MONGO_URL)
     .then(() => {
 
         const httpServer = http.createServer(app);
@@ -61,4 +62,4 @@ mongoose
             console.log('HTTP Server running on port 5000');
         });       
     })
-    .catch((err) => {});
+    .catch((err) => { console.error("MongoDB connection error:", err.message); });

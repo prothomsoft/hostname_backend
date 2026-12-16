@@ -6,6 +6,14 @@ const checkAuth = require("../middleware/check-auth");
 
 router.use(checkAuth);
 
-router.post("/upload", fileUpload.array("images"), uploadsController.upload);
+router.post("/upload", function(req, res, next) {
+    fileUpload.array("images")(req, res, function(err) {
+        if (err) {
+            console.error("Upload error:", err.code, err.message);
+            return res.status(500).json({ message: "File upload failed: " + err.message });
+        }
+        next();
+    });
+}, uploadsController.upload);
 
 module.exports = router;

@@ -1,0 +1,9 @@
+Dockerfile
+.dockerignore
+node_modules
+npm-debug.log
+README.md
+.git
+.env
+# Include frontend/ for multi-stage build, but exclude its node_modules
+frontend/node_modules

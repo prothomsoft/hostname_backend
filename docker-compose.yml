@@ -1,0 +1,25 @@
+version: '3'
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        REACT_APP_PRODUCTION_HOST: https://sk.99foto.pl/api
+    image: backend-docker-dev
+    ports:
+      - 5000:5000
+    env_file:
+      - ./.env
+    restart: always
+
+  nginx-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    restart: unless-stopped
